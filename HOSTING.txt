@@ -1,0 +1,30 @@
+Draft Reply RI — site files
+
+This is a Node.js site, not a folder of HTML pages. A basic
+web host that only accepts PHP or a public_html upload will
+not run it. Use a host that runs Node, or Vercel, which this
+project is already set up for.
+
+What you need installed: Node.js 22.
+
+On the host, or on your computer before you upload:
+
+  npm install
+  npm run build
+
+The live site is the result of that build. Signups and
+business notes are sent to draftreplyri@gmail.com. The first
+time, open the confirmation email that arrives there.
+
+To use draftreplyri.com on Vercel:
+
+  1. Create a project and upload this folder (or connect a
+     GitHub repo that contains it).
+  2. Build command: npm run build
+  3. Leave the output settings on the Vercel preset.
+  4. After it is live, open the project → Settings → Domains
+     → add draftreplyri.com.
+  5. Add the DNS records Vercel shows at the registrar where
+     you bought the domain. Use only those records.
+
+Do not point the domain at a grok.me address.

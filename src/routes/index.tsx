@@ -1,0 +1,588 @@
+import { useEffect, useState, type FormEvent } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import {
+  Check,
+  Flower2,
+  Menu,
+  Stethoscope,
+  Sun,
+  UtensilsCrossed,
+  Wrench,
+  X,
+} from "lucide-react";
+import { Inbox } from "@/components/inbox";
+import { forwardToInbox } from "@/lib/forward";
+import { INDUSTRY_COPY, type Industry } from "@/lib/replies";
+
+export const Route = createFileRoute("/")({ component: Home });
+
+const NAV = [
+  { href: "#how", label: "How it works" },
+  { href: "#inbox", label: "Morning inbox" },
+  { href: "#trades", label: "Who it's for" },
+  { href: "#pricing", label: "Pricing" },
+];
+
+const TOWNS = [
+  "Providence",
+  "Cranston",
+  "Warwick",
+  "Pawtucket",
+  "Newport",
+  "East Providence",
+  "Woonsocket",
+  "North Providence",
+  "Cumberland",
+  "Elsewhere in Rhode Island",
+];
+
+const START_KEY = "draft-reply-ri-start";
+
+type StartRequest = {
+  name: string;
+  business: string;
+  town: string;
+  industry: Industry;
+  email: string;
+  google: boolean;
+  yelp: boolean;
+};
+
+const PLANS = [
+  {
+    name: "Morning",
+    price: "$99",
+    detail: "One location. One platform. A draft before the day gets loud.",
+    points: [
+      "Google or Yelp",
+      "Up to 40 reviews a month",
+      "You edit and post every reply",
+      "Warm, direct, or formal voice",
+    ],
+  },
+  {
+    name: "Full inbox",
+    price: "$149",
+    detail: "Both platforms, a few locations, still nothing posted without you.",
+    points: [
+      "Google and Yelp",
+      "Up to 3 Rhode Island locations",
+      "Reviews included — no per-reply fee",
+      "A written tone guide in your voice",
+    ],
+    featured: true,
+  },
+];
+
+function Logo({ className }: { className?: string }) {
+  return (
+    <img
+      src="/brand/lockup.png"
+      alt="Draft Reply RI"
+      className={className ?? "h-9 w-auto sm:h-11"}
+    />
+  );
+}
+
+function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [saved, setSaved] = useState<StartRequest | null>(null);
+  const [formError, setFormError] = useState("");
+  const [sending, setSending] = useState(false);
+  const [mailNote, setMailNote] = useState("");
+  const [form, setForm] = useState<StartRequest>({
+    name: "",
+    business: "",
+    town: "Providence",
+    industry: "dental",
+    email: "",
+    google: true,
+    yelp: true,
+  });
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(START_KEY);
+      if (raw) setSaved(JSON.parse(raw) as StartRequest);
+    } catch {
+      setSaved(null);
+    }
+  }, []);
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (form.name.trim().length < 2 || form.business.trim().length < 2) {
+      setFormError("Add your name and the business name.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      setFormError("Use a real email so the morning drafts have somewhere to go.");
+      return;
+    }
+    if (!form.google && !form.yelp) {
+      setFormError("Pick Google, Yelp, or both.");
+      return;
+    }
+    const next = {
+      ...form,
+      name: form.name.trim(),
+      business: form.business.trim(),
+      email: form.email.trim(),
+    };
+    setSending(true);
+    setFormError("");
+    try {
+      await forwardToInbox({ data: { kind: "signup", ...next } });
+      localStorage.setItem(START_KEY, JSON.stringify(next));
+      setSaved(next);
+      setMailNote("We’ll follow up at the email you gave us.");
+    } catch (error) {
+      setFormError(
+        error instanceof Error ? error.message : "Could not send that just now. Try again in a minute.",
+      );
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <div id="top" className="min-h-screen bg-paper text-ink">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-blue focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to content
+      </a>
+
+      <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <a href="#top" className="shrink-0" onClick={() => setMenuOpen(false)}>
+            <Logo />
+          </a>
+          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+            {NAV.map((item) => (
+              <a key={item.href} href={item.href} className="text-sm font-semibold text-ink">
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <a
+              href="#start"
+              className="inline-flex min-h-11 items-center rounded-full bg-blue px-4 text-sm font-bold text-paper transition-transform duration-150 active:scale-[0.96]"
+            >
+              Start
+            </a>
+            <button
+              type="button"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-ink/15 md:hidden"
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </div>
+        </div>
+        {menuOpen ? (
+          <nav className="border-t border-ink/10 px-4 py-3 md:hidden" aria-label="Mobile">
+            {NAV.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="block min-h-11 py-2 text-base font-semibold"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
+      </header>
+
+      <main id="main">
+        <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
+          <div>
+            <p className="text-sm font-bold tracking-wide text-blue">
+              AI-assisted draft replies for Google and Yelp reviews
+            </p>
+            <div className="mt-3 h-1 w-16 rounded-full bg-blue" />
+            <h1 className="mt-5 max-w-xl text-4xl font-extrabold tracking-tight sm:text-5xl">
+              Ready-to-post review replies every morning.
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+              We read your new reviews overnight and deliver thoughtful, on-brand
+              replies — ready for your review in the morning.
+            </p>
+            <p className="mt-6 flex flex-wrap items-end gap-2">
+              <span className="text-4xl font-extrabold tracking-tight tabular-nums">$99–149</span>
+              <span className="pb-1 font-semibold text-muted">/month</span>
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="#inbox"
+                className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-bold text-paper transition-transform duration-150 active:scale-[0.96]"
+              >
+                Open a sample inbox
+              </a>
+              <a
+                href="#pricing"
+                className="inline-flex min-h-11 items-center rounded-full border border-ink/15 px-5 text-sm font-bold transition-transform duration-150 active:scale-[0.96]"
+              >
+                Compare the two plans
+              </a>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-sm pb-2">
+            <svg viewBox="0 0 320 360" className="w-full" aria-hidden>
+              <path
+                d="M36 195 A132 132 0 1 1 104 270 L72 342 L36 195 Z"
+                className="fill-paper stroke-blue"
+                strokeWidth="4"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-12 pb-20 text-center">
+              <img src="/brand/mark.png" alt="" className="h-16 w-16 object-contain" />
+              <p className="mt-3 text-xl font-extrabold leading-tight">Reply draft ready to post.</p>
+              <a
+                href="#inbox"
+                className="mt-3 text-lg font-bold text-blue underline decoration-2 underline-offset-4"
+              >
+                Post
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-y border-ink/10 bg-ice">
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:px-6">
+            <img src="/brand/mark.png" alt="" className="h-12 w-12 object-contain" />
+            <p className="text-base font-semibold leading-snug sm:text-lg">
+              For Rhode Island dentists, restaurants, medspas, and home services.
+            </p>
+          </div>
+        </section>
+
+        <section id="how" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <p className="text-sm font-bold tracking-wide text-blue">Overnight, then your desk</p>
+          <h2 className="mt-2 max-w-lg text-3xl font-extrabold tracking-tight">
+            You still post it. We just don’t make you write it at 7 a.m.
+          </h2>
+          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                n: "01",
+                title: "Connect the profiles you already have",
+                body: "Google, Yelp, or both. One Rhode Island location on Morning, up to three on Full inbox.",
+              },
+              {
+                n: "02",
+                title: "New reviews are read overnight",
+                body: "A draft lands in your voice: grateful when it’s earned, accountable when it isn’t, never a treatment detail in public.",
+              },
+              {
+                n: "03",
+                title: "Morning: edit, copy, post",
+                body: "Nothing goes live until you say so. Change a line, keep the sign-off, and post it yourself.",
+              },
+            ].map((step) => (
+              <li key={step.n} className="border-t-4 border-blue pt-4">
+                <p className="text-sm font-extrabold text-blue tabular-nums">{step.n}</p>
+                <h3 className="mt-2 text-xl font-extrabold">{step.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="inbox" className="scroll-mt-20 bg-ice py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <p className="text-sm font-bold tracking-wide text-blue">Try the morning</p>
+            <h2 className="mt-2 max-w-2xl text-3xl font-extrabold tracking-tight">
+              Five Rhode Island reviews. Pick a voice. Leave with a reply you could post.
+            </h2>
+            <p className="mt-3 max-w-2xl leading-relaxed text-muted">
+              These businesses are samples, not clients. Switch warm, direct, or formal and
+              the draft rewrites. Paste your own review if you want to hear the voice on a
+              real note.
+            </p>
+            <div className="mt-8">
+              <Inbox />
+            </div>
+          </div>
+        </section>
+
+        <section id="trades" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <p className="text-sm font-bold tracking-wide text-blue">Built for four desks</p>
+          <h2 className="mt-2 max-w-xl text-3xl font-extrabold tracking-tight">
+            The reply should sound like the person who unlocks the door.
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {(
+              [
+                ["dental", Stethoscope],
+                ["restaurant", UtensilsCrossed],
+                ["medspa", Flower2],
+                ["home", Wrench],
+              ] as const
+            ).map(([id, Icon]) => (
+              <article key={id} className="rounded-3xl border border-ink/10 p-5">
+                <Icon className="size-6 text-blue" aria-hidden />
+                <h3 className="mt-3 text-xl font-extrabold">{INDUSTRY_COPY[id].label}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{INDUSTRY_COPY[id].line}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="pricing" className="scroll-mt-20 border-y border-ink/10 bg-ink py-16 text-paper">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <p className="text-sm font-bold tracking-wide text-blue">$99–149 / month</p>
+            <h2 className="mt-2 max-w-xl text-3xl font-extrabold tracking-tight">
+              One price for the month. Not a fee every time someone leaves stars.
+            </h2>
+            <div className="mt-8 grid gap-4 lg:grid-cols-2">
+              {PLANS.map((plan) => (
+                <article
+                  key={plan.name}
+                  className={
+                    "rounded-3xl p-6 " +
+                    (plan.featured ? "bg-paper text-ink" : "border border-paper/15 bg-ink")
+                  }
+                >
+                  <p className="text-sm font-bold text-blue">{plan.featured ? "Most desks" : "Start here"}</p>
+                  <h3 className="mt-2 text-2xl font-extrabold">{plan.name}</h3>
+                  <p className="mt-3 flex items-end gap-1">
+                    <span className="text-4xl font-extrabold tabular-nums">{plan.price}</span>
+                    <span className={"pb-1 font-semibold " + (plan.featured ? "text-muted" : "text-paper/70")}>
+                      /month
+                    </span>
+                  </p>
+                  <p className={"mt-3 leading-relaxed " + (plan.featured ? "text-muted" : "text-paper/80")}>
+                    {plan.detail}
+                  </p>
+                  <ul className="mt-5 space-y-2">
+                    {plan.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2 text-sm font-medium">
+                        <Check className="mt-0.5 size-4 shrink-0 text-blue" aria-hidden />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#start"
+                    className={
+                      "mt-6 inline-flex min-h-11 items-center rounded-full px-5 text-sm font-bold transition-transform duration-150 active:scale-[0.96] " +
+                      (plan.featured ? "bg-blue text-paper" : "bg-paper text-ink")
+                    }
+                  >
+                    Start with {plan.name}
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="start" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <div className="flex items-center gap-3 rounded-full bg-blue px-4 py-3 text-paper">
+                <Sun className="size-5 shrink-0" aria-hidden />
+                <span className="h-5 w-px bg-paper/40" aria-hidden />
+                <p className="font-bold">Start your morning with a better reply</p>
+              </div>
+              <h2 className="mt-6 text-3xl font-extrabold tracking-tight">
+                Tell us the desk. We’ll shape the voice around it.
+              </h2>
+            </div>
+
+            {saved ? (
+              <div className="rounded-3xl border border-ink/10 bg-ice p-6">
+                <p className="text-sm font-bold text-blue">You’re on the morning list</p>
+                <h3 className="mt-2 text-2xl font-extrabold">
+                  {saved.business} is on the morning list.
+                </h3>
+                <p className="mt-3 leading-relaxed text-muted">
+                  {saved.name}, the {saved.town} desk is set
+                  {saved.google && saved.yelp
+                    ? " for Google and Yelp"
+                    : saved.google
+                      ? " for Google"
+                      : " for Yelp"}
+                  . A note also goes to {saved.email}.
+                </p>
+                {mailNote ? <p className="mt-3 text-sm font-semibold">{mailNote}</p> : null}
+                <button
+                  type="button"
+                  onClick={() => {
+                    localStorage.removeItem(START_KEY);
+                    setSaved(null);
+                    setMailNote("");
+                  }}
+                  className="mt-5 min-h-11 text-sm font-bold underline decoration-blue decoration-2 underline-offset-4"
+                >
+                  Edit the request
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={submit} className="grid gap-3 rounded-3xl border border-ink/10 p-5 sm:p-6">
+                <label className="text-sm font-semibold">
+                  Your name
+                  <input
+                    value={form.name}
+                    onChange={(event) => setForm({ ...form, name: event.target.value })}
+                    className="mt-1 w-full rounded-xl border border-ink/15 px-3 py-2.5 font-normal outline-none focus-visible:border-blue"
+                    autoComplete="name"
+                  />
+                </label>
+                <label className="text-sm font-semibold">
+                  Business
+                  <input
+                    value={form.business}
+                    onChange={(event) => setForm({ ...form, business: event.target.value })}
+                    className="mt-1 w-full rounded-xl border border-ink/15 px-3 py-2.5 font-normal outline-none focus-visible:border-blue"
+                    autoComplete="organization"
+                  />
+                </label>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="text-sm font-semibold">
+                    Town
+                    <select
+                      value={form.town}
+                      onChange={(event) => setForm({ ...form, town: event.target.value })}
+                      className="mt-1 w-full rounded-xl border border-ink/15 bg-paper px-3 py-2.5 font-normal outline-none focus-visible:border-blue"
+                    >
+                      {TOWNS.map((town) => (
+                        <option key={town}>{town}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="text-sm font-semibold">
+                    Desk
+                    <select
+                      value={form.industry}
+                      onChange={(event) =>
+                        setForm({ ...form, industry: event.target.value as Industry })
+                      }
+                      className="mt-1 w-full rounded-xl border border-ink/15 bg-paper px-3 py-2.5 font-normal outline-none focus-visible:border-blue"
+                    >
+                      {Object.entries(INDUSTRY_COPY).map(([id, copy]) => (
+                        <option key={id} value={id}>
+                          {copy.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <label className="text-sm font-semibold">
+                  Email
+                  <input
+                    type="email"
+                    value={form.email}
+                    onChange={(event) => setForm({ ...form, email: event.target.value })}
+                    className="mt-1 w-full rounded-xl border border-ink/15 px-3 py-2.5 font-normal outline-none focus-visible:border-blue"
+                    autoComplete="email"
+                  />
+                </label>
+                <fieldset className="flex flex-wrap gap-4">
+                  <legend className="text-sm font-semibold">Platforms</legend>
+                  <label className="inline-flex min-h-11 items-center gap-2 text-sm font-medium">
+                    <input
+                      type="checkbox"
+                      checked={form.google}
+                      onChange={(event) => setForm({ ...form, google: event.target.checked })}
+                      className="size-4 accent-blue"
+                    />
+                    Google
+                  </label>
+                  <label className="inline-flex min-h-11 items-center gap-2 text-sm font-medium">
+                    <input
+                      type="checkbox"
+                      checked={form.yelp}
+                      onChange={(event) => setForm({ ...form, yelp: event.target.checked })}
+                      className="size-4 accent-blue"
+                    />
+                    Yelp
+                  </label>
+                </fieldset>
+                {formError ? <p className="text-sm font-semibold text-blue">{formError}</p> : null}
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="mt-1 min-h-11 rounded-full bg-blue px-5 text-sm font-bold text-paper transition-transform duration-150 active:scale-[0.96] disabled:opacity-60"
+                >
+                  {sending ? "Sending…" : "Save my morning request"}
+                </button>
+              </form>
+            )}
+          </div>
+        </section>
+
+        <section className="border-t border-ink/10 bg-paper">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+            <h2 className="text-2xl font-extrabold">Before you hand us the inbox</h2>
+            <div className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+              {[
+                [
+                  "Do you post the reply for me?",
+                  "No. Every draft waits for you. Copy it, change a line, and post it on Google or Yelp yourself.",
+                ],
+                [
+                  "What gets read overnight?",
+                  "New public reviews on the profiles you connect. Private messages stay private, and we don’t invent offers you didn’t make.",
+                ],
+                [
+                  "Will a reply mention a treatment?",
+                  "No. Dental and medspa drafts stay off clinical specifics, even when the reviewer brought them up.",
+                ],
+                [
+                  "Is this only Rhode Island?",
+                  "No. Rhode Island is the focus — the towns, the desks, the way a reply should sound. If you run a business anywhere else and you want the same morning drafts, reach out. We’ll help.",
+                ],
+              ].map(([q, a]) => (
+                <details key={q} className="group py-4">
+                  <summary className="cursor-pointer list-none text-base font-bold">
+                    <span className="flex items-center justify-between gap-4">
+                      {q}
+                      <span className="text-blue group-open:rotate-45" aria-hidden>
+                        +
+                      </span>
+                    </span>
+                  </summary>
+                  <p className="mt-2 max-w-2xl leading-relaxed text-muted">{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-ink text-paper">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <img
+              src="/brand/lockup.png"
+              alt="Draft Reply RI"
+              className="h-10 w-auto rounded-lg bg-paper px-2 py-1"
+            />
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/75">
+              AI-assisted overnight review replies for Rhode Island businesses.
+              Ready-to-post drafts every morning.
+            </p>
+          </div>
+          <div className="flex flex-col gap-2 text-sm font-semibold">
+            {NAV.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+            <a href="#start">Start</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
