@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { INDUSTRY_COPY, type Industry } from "@/lib/replies";
+import { type Industry } from "@/lib/replies";
 
 const INBOX = "https://sendm8.com/f/draftreplyri@gmail.com";
 const INDUSTRIES = ["dental", "restaurant", "medspa", "home"] as const;
@@ -88,7 +88,6 @@ function parseForward(input: unknown): ForwardInput {
 export const forwardToInbox = createServerFn({ method: "POST" })
   .validator(parseForward)
   .handler(async ({ data }) => {
-    const desk = INDUSTRY_COPY[data.industry].label;
     const fields =
       data.kind === "signup"
         ? {
@@ -98,14 +97,14 @@ export const forwardToInbox = createServerFn({ method: "POST" })
             _replyto: data.email,
             business: data.business,
             town: data.town,
-            desk,
+            business_type: "Local business",
             platforms: [data.google ? "Google" : "", data.yelp ? "Yelp" : ""].filter(Boolean).join(", "),
           }
         : {
             _subject: `Draft Reply RI business note — ${data.business}`,
             business: data.business,
             town: data.town,
-            desk,
+            business_type: "Local business",
             reviewer: data.author || "A guest",
             source: data.source,
             stars: String(data.stars),

@@ -17,7 +17,7 @@ export type Review = {
 export const TONES: { id: Tone; label: string; hint: string }[] = [
   { id: "warm", label: "Warm", hint: "Grateful, unhurried, still brief." },
   { id: "direct", label: "Direct", hint: "Short sentences. No frosting." },
-  { id: "formal", label: "Formal", hint: "Front-desk polish, no slang." },
+  { id: "formal", label: "Formal", hint: "Professional polish, no slang." },
 ];
 
 export const INDUSTRY_COPY: Record<
@@ -171,7 +171,7 @@ export function composeDraft(review: Review, tone: Tone, signoff: string) {
     const clinical = review.industry === "dental" || review.industry === "medspa";
     const safeDetail =
       detail &&
-      (!clinical || /staff|room|quiet|clean|team|desk|parking|kind/i.test(detail));
+      (!clinical || /staff|room|quiet|clean|team|parking|kind/i.test(detail));
     const body = safeDetail
       ? tone === "formal"
         ? `We're glad to hear that ${lowerFirst(detail)}.`
@@ -190,8 +190,8 @@ export function composeDraft(review: Review, tone: Tone, signoff: string) {
     const own = ownership(review, detail, false);
     const next =
       tone === "formal"
-        ? `If something still needs fixing, please contact the ${review.town} desk and ask for a manager.`
-        : `If something still needs fixing, call the ${review.town} desk and ask for a manager.`;
+        ? `If something still needs fixing, please contact ${review.business} and ask for a manager.`
+        : `If something still needs fixing, call ${review.business} and ask for a manager.`;
     return `${hello} ${own} ${next}\n— ${close}, ${review.business}`;
   }
 

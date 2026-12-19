@@ -3,7 +3,6 @@ import { Check, ChevronLeft, ChevronRight, Copy, RotateCcw, Star } from "lucide-
 import { forwardToInbox } from "@/lib/forward";
 import {
   composeDraft,
-  INDUSTRY_COPY,
   SEED,
   TONES,
   type Industry,
@@ -213,14 +212,7 @@ export function Inbox() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-sm font-semibold text-muted">
-                {active.industry === "dental"
-                  ? "Dental"
-                  : active.industry === "medspa"
-                    ? "Medspa"
-                    : active.industry === "home"
-                      ? "Home services"
-                      : "Restaurant"}{" "}
-                · {active.town}
+                Local business · {active.town}
               </p>
               <h3 className="mt-1 text-xl font-extrabold">{active.business}</h3>
               <div className="mt-2">
@@ -228,7 +220,7 @@ export function Inbox() {
               </div>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
-              {INDUSTRY_COPY[active.industry].line}
+              Thoughtful, on-brand, and specific to the review — without inventing details.
             </p>
           </div>
 
@@ -366,22 +358,6 @@ export function Inbox() {
                 onChange={(event) => setOwn({ ...own, town: event.target.value })}
                 className="mt-1 w-full rounded-xl border border-ink/15 bg-paper px-3 py-2.5 font-normal outline-none focus-visible:border-blue"
               />
-            </label>
-            <label className="text-sm font-semibold">
-              Trade
-              <select
-                value={own.industry}
-                onChange={(event) =>
-                  setOwn({ ...own, industry: event.target.value as Industry })
-                }
-                className="mt-1 w-full rounded-xl border border-ink/15 bg-paper px-3 py-2.5 font-normal outline-none focus-visible:border-blue"
-              >
-                {Object.entries(INDUSTRY_COPY).map(([id, copy]) => (
-                  <option key={id} value={id}>
-                    {copy.label}
-                  </option>
-                ))}
-              </select>
             </label>
             <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
               {(["Google", "Yelp"] as const).map((source) => (
