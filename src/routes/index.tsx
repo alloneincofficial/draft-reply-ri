@@ -544,6 +544,17 @@ function Home() {
             <a href="#start">Start</a>
           </div>
         </div>
+        <section className="border-t border-paper/15">
+          <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+            <h2 className="text-sm font-bold">Contact</h2>
+            <a
+              href="mailto:draftreplyri@gmail.com"
+              className="mt-2 inline-block text-sm text-paper/75 underline underline-offset-4"
+            >
+              draftreplyri@gmail.com
+            </a>
+          </div>
+        </section>
       </footer>
     </div>
   );
