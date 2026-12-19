@@ -1,25 +1,15 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Check,
-  Flower2,
-  Menu,
-  Stethoscope,
-  Sun,
-  UtensilsCrossed,
-  Wrench,
-  X,
-} from "lucide-react";
+import { Check, Menu, Sun, X } from "lucide-react";
 import { Inbox } from "@/components/inbox";
 import { forwardToInbox } from "@/lib/forward";
-import { INDUSTRY_COPY, type Industry } from "@/lib/replies";
+import { type Industry } from "@/lib/replies";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 const NAV = [
   { href: "#how", label: "How it works" },
   { href: "#inbox", label: "Morning inbox" },
-  { href: "#trades", label: "Who it's for" },
   { href: "#pricing", label: "Pricing" },
 ];
 
@@ -260,13 +250,13 @@ function Home() {
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:px-6">
             <img src="/brand/mark.png" alt="" className="h-12 w-12 object-contain" />
             <p className="text-base font-semibold leading-snug sm:text-lg">
-              For Rhode Island dentists, restaurants, medspas, and home services.
+              For Rhode Island local businesses and service providers.
             </p>
           </div>
         </section>
 
         <section id="how" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <p className="text-sm font-bold tracking-wide text-blue">Overnight, then your desk</p>
+          <p className="text-sm font-bold tracking-wide text-blue">Overnight, then in your inbox</p>
           <h2 className="mt-2 max-w-lg text-3xl font-extrabold tracking-tight">
             You still post it. We just don’t make you write it at 7 a.m.
           </h2>
@@ -314,27 +304,15 @@ function Home() {
           </div>
         </section>
 
-        <section id="trades" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <p className="text-sm font-bold tracking-wide text-blue">Built for four desks</p>
-          <h2 className="mt-2 max-w-xl text-3xl font-extrabold tracking-tight">
-            The reply should sound like the person who unlocks the door.
+        <section id="businesses" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <p className="text-sm font-bold tracking-wide text-blue">Built for local businesses</p>
+          <h2 className="mt-2 max-w-2xl text-3xl font-extrabold tracking-tight">
+            A reply should sound like your business, whether you serve customers at a counter or in the field.
           </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {(
-              [
-                ["dental", Stethoscope],
-                ["restaurant", UtensilsCrossed],
-                ["medspa", Flower2],
-                ["home", Wrench],
-              ] as const
-            ).map(([id, Icon]) => (
-              <article key={id} className="rounded-3xl border border-ink/10 p-5">
-                <Icon className="size-6 text-blue" aria-hidden />
-                <h3 className="mt-3 text-xl font-extrabold">{INDUSTRY_COPY[id].label}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{INDUSTRY_COPY[id].line}</p>
-              </article>
-            ))}
-          </div>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted">
+            Draft Reply RI adapts to the way your team speaks. Retail, professional services,
+            hospitality, healthcare, home services, and every kind of local business are welcome.
+          </p>
         </section>
 
         <section id="pricing" className="scroll-mt-20 border-y border-ink/10 bg-ink py-16 text-paper">
@@ -352,7 +330,7 @@ function Home() {
                     (plan.featured ? "bg-paper text-ink" : "border border-paper/15 bg-ink")
                   }
                 >
-                  <p className="text-sm font-bold text-blue">{plan.featured ? "Most desks" : "Start here"}</p>
+                  <p className="text-sm font-bold text-blue">{plan.featured ? "Most popular" : "Start here"}</p>
                   <h3 className="mt-2 text-2xl font-extrabold">{plan.name}</h3>
                   <p className="mt-3 flex items-end gap-1">
                     <span className="text-4xl font-extrabold tabular-nums">{plan.price}</span>
@@ -395,7 +373,7 @@ function Home() {
                 <p className="font-bold">Start your morning with a better reply</p>
               </div>
               <h2 className="mt-6 text-3xl font-extrabold tracking-tight">
-                Tell us the desk. We’ll shape the voice around it.
+                Tell us about your business. We’ll shape the voice around it.
               </h2>
             </div>
 
@@ -406,7 +384,7 @@ function Home() {
                   {saved.business} is on the morning list.
                 </h3>
                 <p className="mt-3 leading-relaxed text-muted">
-                  {saved.name}, the {saved.town} desk is set
+                  {saved.name}, {saved.business} in {saved.town} is set
                   {saved.google && saved.yelp
                     ? " for Google and Yelp"
                     : saved.google
@@ -457,22 +435,6 @@ function Home() {
                     >
                       {TOWNS.map((town) => (
                         <option key={town}>{town}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="text-sm font-semibold">
-                    Desk
-                    <select
-                      value={form.industry}
-                      onChange={(event) =>
-                        setForm({ ...form, industry: event.target.value as Industry })
-                      }
-                      className="mt-1 w-full rounded-xl border border-ink/15 bg-paper px-3 py-2.5 font-normal outline-none focus-visible:border-blue"
-                    >
-                      {Object.entries(INDUSTRY_COPY).map(([id, copy]) => (
-                        <option key={id} value={id}>
-                          {copy.label}
-                        </option>
                       ))}
                     </select>
                   </label>
@@ -540,7 +502,7 @@ function Home() {
                 ],
                 [
                   "Is this only Rhode Island?",
-                  "No. Rhode Island is the focus — the towns, the desks, the way a reply should sound. If you run a business anywhere else and you want the same morning drafts, reach out. We’ll help.",
+                  "No. Rhode Island is the focus — the towns and the way a reply should sound. If you run a business anywhere else and you want the same morning drafts, reach out. We’ll help.",
                 ],
               ].map(([q, a]) => (
                 <details key={q} className="group py-4">
