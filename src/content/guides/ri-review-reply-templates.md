@@ -4,7 +4,7 @@ title: Review Reply Templates for Rhode Island Local Businesses (Copy & Adapt)
 seoTitle: RI Review Reply Templates (Google & Yelp)
 description: Copy-and-paste Google and Yelp review reply templates for Rhode Island businesses: 5-star, mixed and negative reviews, plus HIPAA-safe dental replies.
 summary: Copy-and-paste Google and Yelp review reply templates for 5-star, 4-star, mixed, and negative reviews, plus HIPAA-safe templates for dental and medical practices, with Rhode Island examples.
-date: 2026-12-24
+date: 2026-12-20
 utmCampaign: sprint30-w1-ri-review-reply-templates
 ctaLabel: Tell us about your business and start your morning with a better reply
 related:
@@ -167,7 +167,7 @@ That's the problem Draft Reply RI was built to solve. Instead of starting from a
 - **Written for each review, in your voice.** Choose a warm, direct, or formal tone, and the drafts follow it.
 - **Clearly labeled drafts.** Each draft on your 1-pager is marked either ready to post or worth a quick look from you before posting.
 - **You stay in control.** Nothing goes live until you say so. Edit a line, keep your sign-off, and post it yourself.
-- **Simple monthly pricing.** Morning is **$99/month** (one location, Google or Yelp, up to 40 reviews a month). Full inbox is **$149/month** (Google and Yelp, up to 3 Rhode Island locations, plus a written tone guide in your voice). There's no per-reply fee.
+- **Simple monthly pricing.** Starter is **$99/month** (one location, Google or Yelp, up to 40 reviews a month). Growth is **$149/month** (Google and Yelp, up to 3 Rhode Island locations, plus a written tone guide in your voice). There's no per-reply fee.
 
 **[See pricing](https://www.draftreplyri.com/#pricing) · [Tell us about your business and start your morning with a better reply →](https://www.draftreplyri.com/#start)**
 

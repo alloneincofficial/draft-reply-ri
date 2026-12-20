@@ -4,7 +4,7 @@ title: HIPAA-Safe Review Replies for Rhode Island Dental Practices
 seoTitle: HIPAA-Safe RI Dental Review Replies
 description: How Rhode Island dental practices can reply to Google and Yelp reviews without revealing patient information, with HIPAA-safe sample replies and checklist.
 summary: Why replying to a dental review can raise HIPAA concerns, what to leave out of a public reply, a simple checklist, and illustrative HIPAA-safe replies for positive, negative, billing, and clinical reviews.
-date: 2026-12-28
+date: 2026-12-20
 utmCampaign: sprint30-w2-hipaa-dental-review-replies
 ctaLabel: Tell us about your practice and start your morning with a better reply
 related:
@@ -161,7 +161,7 @@ That's the problem Draft Reply RI was built to solve.
 - **Ready by 6:00 AM on weekdays.** New reviews are read overnight, and your drafts arrive as a clean 1-pager before the office gets busy.
 - **Written in your voice.** Choose a warm, direct, or formal tone, and the drafts follow it.
 - **You stay in control.** Nothing goes live until you say so. Review every draft, edit a line, and post it yourself.
-- **Simple monthly pricing.** Morning is **$99/month** (one location, Google or Yelp, up to 40 reviews a month). Full inbox is **$149/month** (Google and Yelp, up to 3 Rhode Island locations, plus a written tone guide in your voice). There's no per-reply fee.
+- **Simple monthly pricing.** Starter is **$99/month** (one location, Google or Yelp, up to 40 reviews a month). Growth is **$149/month** (Google and Yelp, up to 3 Rhode Island locations, plus a written tone guide in your voice). There's no per-reply fee.
 
 **[See pricing](https://www.draftreplyri.com/#pricing) · [Tell us about your practice and start your morning with a better reply →](https://www.draftreplyri.com/#start)**
 

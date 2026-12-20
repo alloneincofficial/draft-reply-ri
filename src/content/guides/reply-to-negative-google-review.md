@@ -4,7 +4,7 @@ title: How to Reply to a Negative Google Review (Without Making It Worse)
 seoTitle: How to Reply to a Negative Google Review
 description: A calm, step-by-step way for Rhode Island businesses to reply to negative Google reviews, with sample replies, timing tips and when to flag a fake review.
 summary: A nine-step way to reply to a negative Google review, when to flag a review that breaks Google's policies, privacy and HIPAA cautions, and sample replies for Rhode Island businesses.
-date: 2026-12-23
+date: 2026-12-20
 utmCampaign: sprint30-w1-reply-to-negative-google-review
 ctaLabel: Tell us about your business and start your morning with a better reply
 related:
@@ -141,7 +141,7 @@ That's the problem Draft Reply RI was built to solve.
 - **Written in your voice.** Choose a warm, direct, or formal tone, and the drafts follow it.
 - **Clearly labeled drafts.** Each draft on your 1-pager is marked either ready to post or worth a quick look from you before posting, so negative-review replies get the extra attention they deserve.
 - **You stay in control.** Nothing goes live until you say so. Edit a line, keep your sign-off, and post it yourself.
-- **Simple monthly pricing.** Morning is **$99/month** (one location, Google or Yelp, up to 40 reviews a month). Full inbox is **$149/month** (Google and Yelp, up to 3 Rhode Island locations, plus a written tone guide in your voice). There's no per-reply fee.
+- **Simple monthly pricing.** Starter is **$99/month** (one location, Google or Yelp, up to 40 reviews a month). Growth is **$149/month** (Google and Yelp, up to 3 Rhode Island locations, plus a written tone guide in your voice). There's no per-reply fee.
 
 **[See pricing](https://www.draftreplyri.com/#pricing) · [Tell us about your business and start your morning with a better reply →](https://www.draftreplyri.com/#start)**
 
