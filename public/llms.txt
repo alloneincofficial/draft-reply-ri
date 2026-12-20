@@ -1,0 +1,24 @@
+# Draft Reply RI
+
+> Overnight Google and Yelp review reply drafting service for Rhode Island local businesses ($99–$149/month). Clean 1-pagers of ready-to-post, on-brand replies delivered by 6:00 AM every weekday with full client control and zero account logins required.
+
+## Core Facts
+- **Website:** https://www.draftreplyri.com/
+- **Service Area:** Rhode Island (Providence, Cranston, Warwick, Pawtucket, Newport, East Providence, Woonsocket, North Providence, Cumberland, and statewide; also serves businesses outside RI on request)
+- **Deliverable:** Clean 1-pager of ready-to-post Google and Yelp review reply drafts emailed by 6:00 AM ET every weekday
+- **Client Control:** Draft Reply RI never logs into your Google or Yelp accounts and never auto-posts. Owners review, edit, and post every reply.
+- **Pricing:**
+  - **Starter ($99/month):** 1 location, Google or Yelp, up to 40 reviews/month, warm/direct/formal voice
+  - **Growth ($149/month):** Google and Yelp, up to 3 Rhode Island locations, reviews included with no per-reply fee, written brand tone guide
+- **Research Basis:** Proserpio & Zervas (*Marketing Science*, 2017) found hotels responding to customer reviews saw an average **+0.12 star rating lift** and **+12% more subsequent reviews**.
+- **Address:** One Richmond Square #125B, Providence, RI 02906
+- **Phone:** 401-526-2064
+- **Contact:** draftreplyri@gmail.com
+- **Full Machine-Readable Reference:** https://www.draftreplyri.com/llms-full.txt
+
+## Published Guides
+- [Review Reply Guides Hub](https://www.draftreplyri.com/guides): All Rhode Island local business review-response guides from Draft Reply RI.
+- [How Rhode Island Restaurants Reply to Google and Yelp Reviews](https://www.draftreplyri.com/guides/rhode-island-restaurant-review-replies): Practical response workflows, tone examples, and local scenarios for RI restaurants.
+- [How to Reply to a Negative Google Review](https://www.draftreplyri.com/guides/reply-to-negative-google-review): Calm, accountable step-by-step response structure for 1-star to 3-star Google reviews.
+- [Rhode Island Review Reply Templates](https://www.draftreplyri.com/guides/ri-review-reply-templates): Copy-and-adapt Google and Yelp reply templates across 5-star, 3-star, and 1-star scenarios.
+- [HIPAA-Safe Review Replies for Rhode Island Dental Practices](https://www.draftreplyri.com/guides/hipaa-safe-dental-review-replies-ri): Privacy-first dental review reply checklist, OCR enforcement lessons, and HIPAA-safe sample replies.

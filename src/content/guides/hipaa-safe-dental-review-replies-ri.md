@@ -4,7 +4,7 @@ title: HIPAA-Safe Review Replies for Rhode Island Dental Practices
 seoTitle: HIPAA-Safe RI Dental Review Replies
 description: How Rhode Island dental practices can reply to Google and Yelp reviews without revealing patient information, with HIPAA-safe sample replies and checklist.
 summary: Why replying to a dental review can raise HIPAA concerns, what to leave out of a public reply, a simple checklist, and illustrative HIPAA-safe replies for positive, negative, billing, and clinical reviews.
-date: 2026-12-28
+date: 2026-12-20
 utmCampaign: sprint30-w2-hipaa-dental-review-replies
 ctaLabel: Tell us about your practice and start your morning with a better reply
 related:
@@ -22,7 +22,11 @@ That matters because a review reply is public. Anyone can read it, and under HIP
 
 This guide explains why dental review replies carry extra risk, what to keep out of a public reply, a simple checklist to run before posting, and illustrative HIPAA-safe replies for common situations. It is general information for practice owners and office managers, not legal advice.
 
-## Why replying to reviews still matters for a dental practice
+*Updated December 20, 2026*
+
+**Quick Answer:** A dental practice can reply to Google or Yelp reviews, but must not confirm the reviewer is a patient or reveal protected health information such as treatments, dates, or billing details. Thank the reviewer, acknowledge the feedback in general terms, keep it short, and invite them to contact the office privately. This is general information, not legal advice.
+
+## Why does replying to reviews still matter for a dental practice?
 
 Prospective patients read reviews, and they read the replies too. A reply is a chance to show that your practice listens, cares, and handles concerns professionally.
 
@@ -32,7 +36,7 @@ Google's own guidance makes a similar point. Google says negative reviews "provi
 
 For a dental practice, the goal is to get those benefits without trading away patient privacy.
 
-## What happened with New Vision Dental
+## What happened with New Vision Dental?
 
 The risk isn't theoretical. The U.S. Department of Health and Human Services Office for Civil Rights (OCR) settled with B. Brandon Au, DDS, Inc., doing business as New Vision Dental, a California dental practice, "over the impermissible disclosure of patient protected health information (PHI) in response to online reviews," along with other potential violations of the HIPAA Privacy Rule.
 
@@ -40,7 +44,7 @@ HHS described the violation as "the provider's inappropriate use of social media
 
 The lesson for Rhode Island dental practices is straightforward: a public reply to a review can be a HIPAA disclosure. Replying is fine. Replying with patient details is not.
 
-## The core rule: respond without confirming or adding patient information
+## What is the core rule for replying to a dental review?
 
 A reviewer is free to share their own experience, including details about their treatment. The practice is not free to confirm or add to those details in public.
 
@@ -52,7 +56,7 @@ A safe dental review reply follows three principles:
 
 One nuance worth noting: Google suggests that businesses "address the reviewer by name" to personalize a reply. Using the display name the reviewer chose to post under is different from confirming that they are a patient, but if your practice prefers to be extra careful, a reply can open with a simple "Thank you for your review" instead.
 
-## What to leave out of a public dental review reply
+## What should a dental practice leave out of a public review reply?
 
 Before posting, check that the reply does not include:
 
@@ -66,7 +70,7 @@ Before posting, check that the reply does not include:
 
 A good test: read the reply as if the reviewer had never posted anything. If it would still tell a stranger something about a specific person's care, rewrite it.
 
-## A checklist for HIPAA-safe dental review replies
+## What checklist helps dental practices write HIPAA-safe review replies?
 
 1. **Pause before replying.** Negative reviews can feel unfair, and a defensive reply is where private details tend to slip out.
 2. **Thank the reviewer** for taking the time to share feedback.
@@ -79,7 +83,7 @@ A good test: read the reply as if the reviewer had never posted anything. If it 
 
 Google also advises businesses to "respond in a timely manner." A practical target is within 24 hours, as long as the reply has passed the privacy check.
 
-## HIPAA-safe sample replies for Rhode Island dental practices
+## What do HIPAA-safe dental review replies look like? Rhode Island samples
 
 *All reviews and replies below are illustrative examples written for this guide. They are not real patient reviews or real dental practices.*
 
@@ -132,7 +136,7 @@ The risky reply confirms the reviewer's treatment and provider, and refers to a 
 
 **What these replies have in common:** each one thanks the reviewer, responds to the concern in general terms, avoids confirming patient status or repeating treatment, billing, or visit details, and moves anything specific to a private conversation.
 
-## Mistakes dental practices should avoid
+## What mistakes should dental practices avoid in review replies?
 
 - **Defending the practice with the patient's record.** Explaining what happened at a visit can disclose protected health information, even when the review feels unfair.
 - **Thanking someone "for being our patient."** It sounds warm, but it confirms the relationship.
@@ -157,7 +161,7 @@ That's the problem Draft Reply RI was built to solve.
 - **Ready by 6:00 AM on weekdays.** New reviews are read overnight, and your drafts arrive as a clean 1-pager before the office gets busy.
 - **Written in your voice.** Choose a warm, direct, or formal tone, and the drafts follow it.
 - **You stay in control.** Nothing goes live until you say so. Review every draft, edit a line, and post it yourself.
-- **Simple monthly pricing.** Morning is **$99/month** (one location, Google or Yelp, up to 40 reviews a month). Full inbox is **$149/month** (Google and Yelp, up to 3 Rhode Island locations, plus a written tone guide in your voice). There's no per-reply fee.
+- **Simple monthly pricing.** Starter is **$99/month** (one location, Google or Yelp, up to 40 reviews a month). Growth is **$149/month** (Google and Yelp, up to 3 Rhode Island locations, plus a written tone guide in your voice). There's no per-reply fee.
 
 **[See pricing](https://www.draftreplyri.com/#pricing) · [Tell us about your practice and start your morning with a better reply →](https://www.draftreplyri.com/#start)**
 

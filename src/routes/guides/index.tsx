@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { BUSINESS_ENTITY_JSON_LD, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { SITE_URL, formatGuideDate, listGuides } from "@/content/guides/guides";
 
 const TITLE = "Review Reply Guides for Rhode Island Businesses | Draft Reply RI";
@@ -36,6 +36,7 @@ function GuidesIndex() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      BUSINESS_ENTITY_JSON_LD,
       {
         "@type": "CollectionPage",
         "@id": `${URL}#page`,

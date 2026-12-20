@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Menu, Sun, X } from "lucide-react";
 import { Inbox } from "@/components/inbox";
+import { BUSINESS_ENTITY_JSON_LD } from "@/components/site-chrome";
 import { forwardToInbox } from "@/lib/forward";
 import {
   ATTRIBUTION_KEYS,
@@ -24,8 +25,16 @@ const SITE_URL = "https://www.draftreplyri.com";
 
 const HOME_FAQS = [
   [
-    "Do you post the reply for me?",
-    "No. Every draft waits for you. Copy it, change a line, and post it on Google or Yelp yourself.",
+    "How much does Draft Reply RI cost?",
+    "Two flat monthly plans: Starter is $99/month (1 location, Google or Yelp, up to 40 reviews/month) and Growth is $149/month (Google and Yelp, up to 3 Rhode Island locations, written tone guide, no per-reply fee).",
+  ],
+  [
+    "When are review reply drafts delivered?",
+    "New public Google and Yelp reviews are read overnight and delivered in a clean 1-pager to your inbox by 6:00 AM ET every weekday, Monday through Friday.",
+  ],
+  [
+    "Do you need my Google or Yelp login, or post replies for me?",
+    "No. Draft Reply RI never logs into your Google or Yelp accounts and never auto-posts. Every draft waits for your review so you can copy, edit, and post it yourself.",
   ],
   [
     "What gets read overnight?",
@@ -51,16 +60,32 @@ const HOME_JSON_LD = {
       url: SITE_URL + "/",
       publisher: { "@id": SITE_URL + "/#business" },
     },
+    BUSINESS_ENTITY_JSON_LD,
     {
-      "@type": "ProfessionalService",
-      "@id": SITE_URL + "/#business",
-      name: "Draft Reply RI",
-      url: SITE_URL + "/",
-      email: "draftreplyri@gmail.com",
-      logo: SITE_URL + "/brand/logo.png",
-      image: SITE_URL + "/og.jpg",
-      description: HOME_DESCRIPTION,
-      areaServed: { "@type": "State", name: "Rhode Island" },
+      "@type": "HowTo",
+      "@id": SITE_URL + "/#howto",
+      name: "How Draft Reply RI delivers overnight Google and Yelp review replies",
+      description: "Three-step weekday workflow for ready-to-post review replies without sharing account logins.",
+      step: [
+        {
+          "@type": "HowToStep",
+          position: 1,
+          name: "Share your public Google or Yelp listing",
+          text: "Tell us your Rhode Island business listing on Google, Yelp, or both — no passwords or account access required.",
+        },
+        {
+          "@type": "HowToStep",
+          position: 2,
+          name: "Reviews are drafted overnight in your brand voice",
+          text: "New public reviews are drafted overnight in your chosen tone (warm, direct, or formal) while staying off clinical specifics for healthcare practices.",
+        },
+        {
+          "@type": "HowToStep",
+          position: 3,
+          name: "Review your 6:00 AM weekday 1-pager and post",
+          text: "A clean 1-pager arrives in your inbox by 6:00 AM ET every weekday so you can edit, copy, and post with full client control.",
+        },
+      ],
     },
     {
       "@type": "Service",
@@ -478,6 +503,26 @@ function Home() {
             Draft Reply RI adapts to the way your team speaks. Retail, professional services,
             hospitality, healthcare, home services, and every kind of local business are welcome.
           </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-ink/10 bg-ice/60 p-5">
+              <p className="text-2xl font-extrabold text-blue tabular-nums">+0.12 stars</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">
+                Average rating lift for hotels that reply to reviews (Proserpio &amp; Zervas, <em>Marketing Science</em>, 2017).
+              </p>
+            </div>
+            <div className="rounded-2xl border border-ink/10 bg-ice/60 p-5">
+              <p className="text-2xl font-extrabold text-blue tabular-nums">+12% volume</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">
+                More subsequent customer reviews when owners consistently respond to public feedback.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-ink/10 bg-ice/60 p-5">
+              <p className="text-2xl font-extrabold text-ink tabular-nums">6:00 AM weekdays</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">
+                Clean 1-pager in your inbox before doors open — zero account logins and full client control.
+              </p>
+            </div>
+          </div>
         </section>
 
         <section id="pricing" className="scroll-mt-20 border-y border-ink/10 bg-ink py-16 text-paper">

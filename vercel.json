@@ -1,5 +1,22 @@
 {
   "installCommand": "npm install --omit=dev --no-audit --no-fund",
+  "redirects": [
+    {
+      "source": "/hi",
+      "destination": "/?utm_source=cold-email&utm_medium=outbound&utm_campaign=ri-outreach",
+      "permanent": false
+    },
+    {
+      "source": "/note",
+      "destination": "/?utm_source=cold-email&utm_medium=outbound&utm_campaign=ri-outreach&utm_content=followup-1",
+      "permanent": false
+    },
+    {
+      "source": "/local",
+      "destination": "/?utm_source=partner&utm_medium=referral&utm_campaign=ri-local",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

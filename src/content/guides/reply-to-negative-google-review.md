@@ -4,7 +4,7 @@ title: How to Reply to a Negative Google Review (Without Making It Worse)
 seoTitle: How to Reply to a Negative Google Review
 description: A calm, step-by-step way for Rhode Island businesses to reply to negative Google reviews, with sample replies, timing tips and when to flag a fake review.
 summary: A nine-step way to reply to a negative Google review, when to flag a review that breaks Google's policies, privacy and HIPAA cautions, and sample replies for Rhode Island businesses.
-date: 2026-12-23
+date: 2026-12-20
 utmCampaign: sprint30-w1-reply-to-negative-google-review
 ctaLabel: Tell us about your business and start your morning with a better reply
 related:
@@ -22,7 +22,11 @@ They'll also read what you wrote back, if you wrote anything. A rushed, defensiv
 
 This guide gives Rhode Island business owners a simple, step-by-step way to reply to a negative Google review: when to reply, what to say, what never to share, when to flag a review instead of replying, and sample replies for five kinds of local businesses.
 
-## Why replying to a negative review is worth it
+*Updated December 20, 2026*
+
+**Quick Answer:** To reply to a negative Google review, pause before writing, aim to respond within 24 hours, thank the reviewer, and name the specific problem. Stay calm, apologize where it is appropriate, keep it short, and invite the reviewer to continue privately. Never share private details, and for dental or medical practices, never confirm patient status or mention treatment.
+
+## Why is replying to a negative Google review worth it?
 
 It's tempting to ignore a bad review and hope it gets buried. The research suggests responding is the better move. In a study of hotels published in *Marketing Science*, Proserpio and Zervas (2017) found that hotels that responded to reviews saw **a 0.12-star increase in ratings and a 12% increase in review volume** compared with hotels that didn't. When hotels started responding, they also received **fewer but longer negative reviews**. The authors suggest that unhappy customers may be less likely to leave short, unsupported complaints when they expect the business to scrutinize them.
 
@@ -30,7 +34,7 @@ The study looked at hotels, so it isn't a guarantee for any one business. But it
 
 Google's own guidance makes a similar point. Google notes that negative reviews "provide a valuable opportunity to understand customer expectations and improve future experiences," and that constructive replies and follow-up "may even encourage the customer to update their review." (Source: Google Business Profile Help, "Tips to get more reviews.")
 
-## A step-by-step framework for replying to a negative Google review
+## How do you reply to a negative Google review? A step-by-step framework
 
 ### Step 1: Pause before you write
 
@@ -72,7 +76,7 @@ If a review breaks Google's content policies, for example spam, a review that is
 
 If you flag a review, you can still post a brief, calm reply so future customers see that you responded.
 
-## Sample negative-review replies for Rhode Island businesses
+## What does a good reply to a negative review look like? Rhode Island samples
 
 *All reviews and replies below are illustrative examples written for this guide. They are not real customer reviews or real businesses.*
 
@@ -113,7 +117,7 @@ If you flag a review, you can still post a brief, calm reply so future customers
 
 **What these replies have in common:** each one thanks the reviewer, names the specific problem, stays calm, avoids private details, and moves the resolution offline.
 
-## Mistakes to avoid when replying to a negative review
+## What mistakes should you avoid when replying to a negative review?
 
 - **Arguing the facts in public.** A back-and-forth in the replies looks worse than the original complaint.
 - **Copying the same reply onto every review.** Repeated, identical replies look automated and uncaring.
@@ -137,7 +141,7 @@ That's the problem Draft Reply RI was built to solve.
 - **Written in your voice.** Choose a warm, direct, or formal tone, and the drafts follow it.
 - **Clearly labeled drafts.** Each draft on your 1-pager is marked either ready to post or worth a quick look from you before posting, so negative-review replies get the extra attention they deserve.
 - **You stay in control.** Nothing goes live until you say so. Edit a line, keep your sign-off, and post it yourself.
-- **Simple monthly pricing.** Morning is **$99/month** (one location, Google or Yelp, up to 40 reviews a month). Full inbox is **$149/month** (Google and Yelp, up to 3 Rhode Island locations, plus a written tone guide in your voice). There's no per-reply fee.
+- **Simple monthly pricing.** Starter is **$99/month** (one location, Google or Yelp, up to 40 reviews a month). Growth is **$149/month** (Google and Yelp, up to 3 Rhode Island locations, plus a written tone guide in your voice). There's no per-reply fee.
 
 **[See pricing](https://www.draftreplyri.com/#pricing) · [Tell us about your business and start your morning with a better reply →](https://www.draftreplyri.com/#start)**
 

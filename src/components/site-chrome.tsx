@@ -121,3 +121,66 @@ export function JsonLd({ data }: { data: unknown }) {
     />
   );
 }
+
+export const SITE_ORIGIN = "https://www.draftreplyri.com";
+
+export const BUSINESS_ENTITY_JSON_LD = {
+  "@type": "ProfessionalService",
+  "@id": `${SITE_ORIGIN}/#business`,
+  name: "Draft Reply RI",
+  url: `${SITE_ORIGIN}/`,
+  email: "draftreplyri@gmail.com",
+  telephone: "+1-401-526-2064",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "One Richmond Square #125B",
+    addressLocality: "Providence",
+    addressRegion: "RI",
+    postalCode: "02906",
+    addressCountry: "US",
+  },
+  logo: `${SITE_ORIGIN}/brand/logo.png`,
+  image: `${SITE_ORIGIN}/og.jpg`,
+  priceRange: "$99-$149/month",
+  description:
+    "Overnight Google and Yelp review reply drafting service for Rhode Island local businesses. Clean 1-pagers delivered by 6:00 AM weekdays with full client control.",
+  areaServed: [
+    { "@type": "State", name: "Rhode Island" },
+    { "@type": "City", name: "Providence" },
+    { "@type": "City", name: "Warwick" },
+    { "@type": "City", name: "Cranston" },
+    { "@type": "City", name: "Pawtucket" },
+    { "@type": "City", name: "East Providence" },
+    { "@type": "City", name: "Woonsocket" },
+    { "@type": "City", name: "Newport" },
+    { "@type": "City", name: "North Providence" },
+    { "@type": "City", name: "Cumberland" },
+  ],
+  knowsAbout: [
+    "Google Business Profile review responses",
+    "Yelp review management",
+    "Rhode Island local business reputation management",
+    "HIPAA-safe dental review replies",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Draft Reply RI Monthly Plans",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        name: "Starter",
+        price: "99",
+        priceCurrency: "USD",
+        description: "1 location, Google or Yelp, up to 40 reviews/month, clean 1-pager by 6:00 AM weekdays.",
+      },
+      {
+        "@type": "Offer",
+        name: "Growth",
+        price: "149",
+        priceCurrency: "USD",
+        description: "Google and Yelp, up to 3 Rhode Island locations, reviews included with no per-reply fee, written tone guide.",
+      },
+    ],
+  },
+  sameAs: ["https://www.alignable.com/providence-ri/draft-reply-ri"],
+};

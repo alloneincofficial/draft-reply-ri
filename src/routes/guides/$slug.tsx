@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { BUSINESS_ENTITY_JSON_LD, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import {
   SITE_URL,
   formatGuideDate,
@@ -66,6 +66,7 @@ function GuidePage() {
   const url = guideUrl(guide.slug);
   const ctaHref = guideCtaHref(guide);
   const graph: Record<string, unknown>[] = [
+    BUSINESS_ENTITY_JSON_LD,
     {
       "@type": "Article",
       "@id": `${url}#article`,
