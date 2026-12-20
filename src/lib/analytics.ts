@@ -34,7 +34,40 @@ declare global {
   }
 }
 
-export type EventParams = Record<string, string | number | boolean | undefined>;
+/** One line of a GA4 ecommerce `items` array (purchase, begin_checkout). */
+export type EcommerceItem = {
+  item_id: string;
+  item_name: string;
+  price: number;
+  quantity: number;
+};
+
+export type EventParams = Record<
+  string,
+  string | number | boolean | undefined | EcommerceItem[]
+>;
+
+/** Stripe plan ids used on the pricing cards and the /welcome page. */
+export type PaidPlan = "starter" | "growth";
+
+export const PLAN_INFO: Record<
+  PaidPlan,
+  { name: string; value: number; summary: string }
+> = {
+  starter: { name: "Starter", value: 99, summary: "Starter ($99/mo)" },
+  growth: { name: "Growth", value: 149, summary: "Growth ($149/mo)" },
+};
+
+export function isPaidPlan(value: unknown): value is PaidPlan {
+  return value === "starter" || value === "growth";
+}
+
+export const STRIPE_PAYMENT_LINKS: Record<PaidPlan, string> = {
+  starter: "https://buy.stripe.com/aFa8wRgIZ7HAeO7gOW67S00",
+  growth: "https://buy.stripe.com/6oUdRbfEV2ng5dx8iq67S01",
+};
+
+export const STRIPE_PORTAL_URL = "https://billing.stripe.com/p/login/aFa8wRgIZ7HAeO7gOW67S00";
 
 /** Send a GA4 event. Never throws (ad blockers, privacy tools, SSR). */
 export function trackEvent(name: string, params: EventParams = {}): void {

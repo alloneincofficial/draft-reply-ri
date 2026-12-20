@@ -7,8 +7,13 @@ import {
   ATTRIBUTION_KEYS,
   captureAttribution,
   emptyAttribution,
+  getAttribution,
+  PLAN_INFO,
+  STRIPE_PAYMENT_LINKS,
+  STRIPE_PORTAL_URL,
   trackEvent,
   type Attribution,
+  type PaidPlan,
 } from "@/lib/analytics";
 import { type Industry } from "@/lib/replies";
 
@@ -69,7 +74,7 @@ const HOME_JSON_LD = {
       offers: [
         {
           "@type": "Offer",
-          name: "Morning",
+          name: "Starter",
           price: "99",
           priceCurrency: "USD",
           description: "One location. Google or Yelp. Up to 40 reviews a month.",
@@ -82,7 +87,7 @@ const HOME_JSON_LD = {
         },
         {
           "@type": "Offer",
-          name: "Full inbox",
+          name: "Growth",
           price: "149",
           priceCurrency: "USD",
           description:
@@ -155,9 +160,17 @@ type StartRequest = {
   yelp: boolean;
 };
 
-const PLANS = [
+const PLANS: {
+  id: PaidPlan;
+  name: string;
+  price: string;
+  detail: string;
+  points: string[];
+  featured?: boolean;
+}[] = [
   {
-    name: "Morning",
+    id: "starter",
+    name: "Starter",
     price: "$99",
     detail: "One location. One platform. A draft before the day gets loud.",
     points: [
@@ -168,7 +181,8 @@ const PLANS = [
     ],
   },
   {
-    name: "Full inbox",
+    id: "growth",
+    name: "Growth",
     price: "$149",
     detail: "Both platforms, a few locations, still nothing posted without you.",
     points: [
@@ -180,6 +194,23 @@ const PLANS = [
     featured: true,
   },
 ];
+
+/** GA4 begin_checkout when a pricing card opens its Stripe Payment Link. */
+function trackBeginCheckout(plan: PaidPlan) {
+  const source = getAttribution();
+  const info = PLAN_INFO[plan];
+  trackEvent("begin_checkout", {
+    currency: "USD",
+    value: info.value,
+    plan,
+    items: [{ item_id: plan, item_name: info.name, price: info.value, quantity: 1 }],
+    utm_source: source.utm_source || "(none)",
+    utm_medium: source.utm_medium || "(none)",
+    utm_campaign: source.utm_campaign || "(none)",
+    utm_content: source.utm_content || "(none)",
+    referrer: source.referrer || "(direct / none)",
+  });
+}
 
 function Logo({ className }: { className?: string }) {
   return (
@@ -399,7 +430,7 @@ function Home() {
               {
                 n: "01",
                 title: "Connect the profiles you already have",
-                body: "Google, Yelp, or both. One Rhode Island location on Morning, up to three on Full inbox.",
+                body: "Google, Yelp, or both. One Rhode Island location on Starter, up to three on Growth.",
               },
               {
                 n: "02",
@@ -484,17 +515,35 @@ function Home() {
                     ))}
                   </ul>
                   <a
-                    href="#start"
+                    href={STRIPE_PAYMENT_LINKS[plan.id]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackBeginCheckout(plan.id)}
                     className={
                       "mt-6 inline-flex min-h-11 items-center rounded-full px-5 text-sm font-bold transition-transform duration-150 active:scale-[0.96] " +
                       (plan.featured ? "bg-blue text-paper" : "bg-paper text-ink")
                     }
                   >
-                    Start with {plan.name}
+                    Start {plan.name} — {plan.price}/mo
                   </a>
+                  <p
+                    className={
+                      "mt-3 text-xs font-medium " + (plan.featured ? "text-muted" : "text-paper/70")
+                    }
+                  >
+                    Secure checkout by Stripe. Opens in a new tab.
+                  </p>
                 </article>
               ))}
             </div>
+            <p className="mt-6 text-sm font-semibold text-paper/80">
+              <a
+                href="#start"
+                className="underline decoration-blue decoration-2 underline-offset-4 hover:text-paper"
+              >
+                Have a question first? Request a sample or talk to us →
+              </a>
+            </p>
           </div>
         </section>
 
@@ -662,6 +711,9 @@ function Home() {
               </a>
             ))}
             <a href="#start">Start</a>
+            <a href={STRIPE_PORTAL_URL} target="_blank" rel="noopener noreferrer">
+              Manage billing
+            </a>
           </div>
         </div>
         <section className="border-t border-paper/15">

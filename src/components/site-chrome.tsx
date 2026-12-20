@@ -87,6 +87,13 @@ export function SiteFooter() {
             </a>
           ))}
           <a href="/#start">Start</a>
+          <a
+            href="https://billing.stripe.com/p/login/aFa8wRgIZ7HAeO7gOW67S00"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Manage billing
+          </a>
         </div>
       </div>
       <section className="border-t border-paper/15">
