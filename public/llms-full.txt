@@ -32,7 +32,7 @@ Draft Reply RI (https://www.draftreplyri.com/) is an AI-assisted overnight Googl
 - **Will replies mention clinical or treatment details for dental or medspa practices?**
   No. Dental and medspa drafts follow privacy-first HIPAA-safe phrasing and never confirm patient status or repeat clinical or treatment specifics, even if the reviewer mentioned them.
 - **Why does replying to Google and Yelp reviews matter?**
-  Peer-reviewed research by Proserpio & Zervas (*Marketing Science*, 2017) found that businesses responding to online reviews experienced an average +0.12 star rating increase and +12% higher review volume.
+  Peer-reviewed research by Proserpio & Zervas (*Marketing Science*, 2017) found that hotels responding to online reviews experienced an average +0.12 star rating increase and +12% more subsequent reviews.
 - **Is Draft Reply RI only for Rhode Island businesses?**
   Rhode Island local businesses are the primary focus (Providence, Cranston, Warwick, Pawtucket, Newport, East Providence, Woonsocket, North Providence, Cumberland, and surrounding towns), and businesses outside Rhode Island can also sign up.
 
@@ -46,4 +46,6 @@ Draft Reply RI (https://www.draftreplyri.com/) is an AI-assisted overnight Googl
 - Website: https://www.draftreplyri.com/
 - Guides Hub: https://www.draftreplyri.com/guides
 - Alignable: https://www.alignable.com/providence-ri/draft-reply-ri
+- Address: One Richmond Square #125B, Providence, RI 02906
+- Phone: 401-526-2064
 - Contact Email: draftreplyri@gmail.com

@@ -507,7 +507,7 @@ function Home() {
             <div className="rounded-2xl border border-ink/10 bg-ice/60 p-5">
               <p className="text-2xl font-extrabold text-blue tabular-nums">+0.12 stars</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">
-                Average rating lift for businesses that reply to reviews (Proserpio &amp; Zervas, <em>Marketing Science</em>, 2017).
+                Average rating lift for hotels that reply to reviews (Proserpio &amp; Zervas, <em>Marketing Science</em>, 2017).
               </p>
             </div>
             <div className="rounded-2xl border border-ink/10 bg-ice/60 p-5">

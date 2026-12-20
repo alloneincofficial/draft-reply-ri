@@ -9,8 +9,10 @@
 - **Client Control:** Draft Reply RI never logs into your Google or Yelp accounts and never auto-posts. Owners review, edit, and post every reply.
 - **Pricing:**
   - **Starter ($99/month):** 1 location, Google or Yelp, up to 40 reviews/month, warm/direct/formal voice
-  - **Growth ($149/month):** Google and Yelp, up to 3 Rhode Island locations, unlimited reviews with no per-reply fee, written brand tone guide
-- **Research Basis:** Proserpio & Zervas (*Marketing Science*, 2017) found businesses responding to customer reviews saw an average **+0.12 star rating lift** and **+12% increase in review volume**.
+  - **Growth ($149/month):** Google and Yelp, up to 3 Rhode Island locations, reviews included with no per-reply fee, written brand tone guide
+- **Research Basis:** Proserpio & Zervas (*Marketing Science*, 2017) found hotels responding to customer reviews saw an average **+0.12 star rating lift** and **+12% more subsequent reviews**.
+- **Address:** One Richmond Square #125B, Providence, RI 02906
+- **Phone:** 401-526-2064
 - **Contact:** draftreplyri@gmail.com
 - **Full Machine-Readable Reference:** https://www.draftreplyri.com/llms-full.txt
 
