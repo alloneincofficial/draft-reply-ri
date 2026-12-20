@@ -1,13 +1,15 @@
 ---
 slug: rhode-island-restaurant-review-replies
 title: How Rhode Island Restaurants Should Reply to Google & Yelp Reviews
-seoTitle: RI Restaurant Review Replies: Google & Yelp Guide
+seoTitle: RI Restaurant Google & Yelp Review Replies
 description: How Rhode Island restaurants, cafés and bakeries can reply to Google and Yelp reviews, with reply structure, sample replies and research on why it matters.
 summary: Why replies matter, a four-step structure for positive, mixed, and negative reviews, Rhode Island touches that make replies sound local, and how to keep up.
 date: 2026-12-22
 utmCampaign: sprint30-w1-ri-restaurants
 ctaLabel: Tell us about your restaurant and start your morning with a better reply
 related:
+  - reply-to-negative-google-review
+  - ri-review-reply-templates
 ---
 
 # How Rhode Island Restaurants Should Reply to Google & Yelp Reviews
