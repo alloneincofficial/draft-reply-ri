@@ -121,3 +121,34 @@ export function JsonLd({ data }: { data: unknown }) {
     />
   );
 }
+
+export const SITE_ORIGIN = "https://www.draftreplyri.com";
+
+export const BUSINESS_ENTITY_JSON_LD = {
+  "@type": "ProfessionalService",
+  "@id": `${SITE_ORIGIN}/#business`,
+  name: "Draft Reply RI",
+  url: `${SITE_ORIGIN}/`,
+  email: "draftreplyri@gmail.com",
+  logo: `${SITE_ORIGIN}/brand/logo.png`,
+  image: `${SITE_ORIGIN}/og.jpg`,
+  priceRange: "$99-$149/month",
+  description:
+    "Overnight Google and Yelp review reply drafting service for Rhode Island local businesses. Clean 1-pagers delivered by 6:00 AM weekdays with full client control.",
+  areaServed: [
+    { "@type": "State", name: "Rhode Island" },
+    { "@type": "City", name: "Providence" },
+    { "@type": "City", name: "Warwick" },
+    { "@type": "City", name: "Cranston" },
+    { "@type": "City", name: "Pawtucket" },
+    { "@type": "City", name: "Newport" },
+    { "@type": "City", name: "Woonsocket" },
+  ],
+  knowsAbout: [
+    "Google Business Profile review responses",
+    "Yelp review management",
+    "Rhode Island local business reputation management",
+    "HIPAA-safe dental review replies",
+  ],
+  sameAs: ["https://www.alignable.com/providence-ri/draft-reply-ri"],
+};

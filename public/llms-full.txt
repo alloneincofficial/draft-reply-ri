@@ -1,0 +1,49 @@
+# Draft Reply RI — Complete Machine-Readable Reference
+
+## Overview
+Draft Reply RI (https://www.draftreplyri.com/) is an AI-assisted overnight Google and Yelp review reply drafting service built for Rhode Island local businesses and service providers. Every weekday by 6:00 AM ET, Draft Reply RI reads new public reviews on a client's connected Google Business Profile and/or Yelp listings and emails a clean 1-pager of thoughtful, on-brand reply drafts. Clients keep full control: Draft Reply RI never asks for Google or Yelp passwords, never logs into client accounts, and never auto-posts.
+
+## Plans & Pricing
+- **Starter — $99/month**
+  - 1 location, Google or Yelp
+  - Up to 40 reviews per month
+  - Clean 1-pager delivered by 6:00 AM weekdays
+  - Warm, direct, or formal voice options
+  - Full client control: you review, edit, and post every reply
+- **Growth — $149/month**
+  - Google and Yelp together
+  - Up to 3 Rhode Island locations
+  - Flat monthly rate with no per-reply fee
+  - Clean 1-pager delivered by 6:00 AM weekdays
+  - Custom written tone guide matched to your business voice
+
+## How Draft Reply RI Works
+1. **Connect public listings:** Share your public Google Business Profile and/or Yelp URLs (no passwords or account logins required).
+2. **Overnight drafting:** New public reviews are read overnight and drafted in your chosen brand voice (warm, direct, or formal), staying off clinical/treatment specifics for dental and medspa businesses.
+3. **6:00 AM weekday 1-pager:** A clean 1-pager arrives in your inbox by 6:00 AM ET Monday through Friday. Review, tweak a line if needed, copy, and post directly on Google or Yelp.
+
+## Frequently Asked Questions
+- **How much does Draft Reply RI cost?**
+  Draft Reply RI offers two flat-rate monthly plans: Starter at $99/month (1 location, Google or Yelp, up to 40 reviews/month) and Growth at $149/month (Google and Yelp, up to 3 Rhode Island locations, written tone guide, no per-reply fee).
+- **When are review reply drafts delivered?**
+  New Google and Yelp reviews are drafted overnight and delivered in a clean 1-pager to your inbox by 6:00 AM ET every weekday (Monday through Friday).
+- **Does Draft Reply RI need my Google or Yelp login or post automatically?**
+  No. Draft Reply RI never logs into your Google or Yelp accounts and never posts automatically. Every draft waits for your review so you stay in full control of what goes public.
+- **Will replies mention clinical or treatment details for dental or medspa practices?**
+  No. Dental and medspa drafts follow privacy-first HIPAA-safe phrasing and never confirm patient status or repeat clinical or treatment specifics, even if the reviewer mentioned them.
+- **Why does replying to Google and Yelp reviews matter?**
+  Peer-reviewed research by Proserpio & Zervas (*Marketing Science*, 2017) found that businesses responding to online reviews experienced an average +0.12 star rating increase and +12% higher review volume.
+- **Is Draft Reply RI only for Rhode Island businesses?**
+  Rhode Island local businesses are the primary focus (Providence, Cranston, Warwick, Pawtucket, Newport, East Providence, Woonsocket, North Providence, Cumberland, and surrounding towns), and businesses outside Rhode Island can also sign up.
+
+## Published Guides
+1. https://www.draftreplyri.com/guides/rhode-island-restaurant-review-replies — How Rhode Island restaurants reply to Google and Yelp reviews.
+2. https://www.draftreplyri.com/guides/reply-to-negative-google-review — Step-by-step framework for replying to negative Google reviews calmly and professionally.
+3. https://www.draftreplyri.com/guides/ri-review-reply-templates — Ready-to-adapt Google and Yelp reply templates for Rhode Island local businesses.
+4. https://www.draftreplyri.com/guides/hipaa-safe-dental-review-replies-ri — HIPAA-safe review reply checklist and examples for Rhode Island dental practices.
+
+## Official Profiles & Contact
+- Website: https://www.draftreplyri.com/
+- Guides Hub: https://www.draftreplyri.com/guides
+- Alignable: https://www.alignable.com/providence-ri/draft-reply-ri
+- Contact Email: draftreplyri@gmail.com
