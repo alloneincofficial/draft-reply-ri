@@ -156,7 +156,19 @@ function toGuide(path: string, raw: string): Guide {
   };
 }
 
+/**
+ * Non-guide docs in this folder (e.g. README.md, any README casing, or other
+ * UPPERCASE docs) must never become a guide card or a /guides/<slug> page.
+ * Guide files are lowercase kebab-case slugs.
+ */
+function isGuideFile(path: string): boolean {
+  const name = path.replace(/^\.\//, "");
+  if (/^readme\.md$/i.test(name)) return false;
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(name);
+}
+
 const allGuides: Guide[] = Object.entries(files)
+  .filter(([path]) => isGuideFile(path))
   .map(([path, raw]) => toGuide(path, raw))
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
 
