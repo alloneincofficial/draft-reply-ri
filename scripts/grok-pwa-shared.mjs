@@ -157,8 +157,16 @@ export function renderInstallPageHtml(template, { host, url } = {}) {
     .replaceAll("{{APP_URL}}", escapeHtml(stripInstallParams(url)));
 }
 
-export function renderWebManifest(hostHeader) {
-  const name = appNameFromHost(hostHeader);
+/** Brand name for installs on a custom domain (e.g. www.draftreplyri.com), from src/lib/og/site.json. */
+export function siteManifestName(cwd = process.cwd()) {
+  const site = readOgSite(cwd);
+  const name = String(site.manifestName ?? site.title ?? "").trim();
+  return name || DEFAULT_APP_NAME;
+}
+
+export function renderWebManifest(hostHeader, cwd = process.cwd()) {
+  const hostName = appNameFromHost(hostHeader);
+  const name = hostName === DEFAULT_APP_NAME ? siteManifestName(cwd) : hostName;
   return JSON.stringify(
     {
       name,
@@ -167,8 +175,8 @@ export function renderWebManifest(hostHeader) {
       start_url: "/",
       scope: "/",
       display: "standalone",
-      background_color: "#000000",
-      theme_color: "#000000",
+      background_color: "#ffffff",
+      theme_color: "#051638",
       icons: [
         {
           src: "/__grok/icon-180.png",
@@ -388,14 +396,48 @@ function stripGrokExtensionsScript(html) {
   );
 }
 
+function shareMetaKey(tag) {
+  const attrs = [...tag.matchAll(/\b(?:property|name)\s*=\s*["']([^"']+)["']/gi)];
+  for (const match of attrs) {
+    const key = String(match[1]).toLowerCase();
+    if (SHARE_META_KEYS.has(key)) return key;
+  }
+  return null;
+}
+
+/**
+ * Share-card metas authored by the app's own routes (e.g. per-page og:title,
+ * og:description, og:url, og:type) are kept. Only platform-generated share
+ * tags are removed before re-injection, so pages can set their own cards.
+ */
 export function stripShareMetaTags(html) {
   return String(html).replace(/<meta\b[^>]*>/gi, (tag) => {
-    const attrs = [...tag.matchAll(/\b(?:property|name)\s*=\s*["']([^"']+)["']/gi)];
-    for (const match of attrs) {
-      if (SHARE_META_KEYS.has(String(match[1]).toLowerCase())) return "";
-    }
-    return tag;
+    return shareMetaKey(tag) && /\bdata-grok-og\b/i.test(tag) ? "" : tag;
   });
+}
+
+function presentShareKeys(html) {
+  const keys = new Set();
+  for (const match of String(html).matchAll(/<meta\b[^>]*>/gi)) {
+    // Platform-generated tags (marked data-grok-og) are re-created on every
+    // pass, so they don't count as app-authored tags. Keeps injection idempotent.
+    if (/\bdata-grok-og\b/i.test(match[0])) continue;
+    const key = shareMetaKey(match[0]);
+    if (key) keys.add(key);
+  }
+  return keys;
+}
+
+/** Drop platform tags whose key the document already provides. */
+function missingShareTags(tags, present) {
+  return tags.filter((tag) => {
+    const key = shareMetaKey(tag);
+    return !(key && present.has(key));
+  });
+}
+
+function markPlatformShareTags(tags) {
+  return tags.map((tag) => tag.replace(/<meta\b/i, "<meta data-grok-og"));
 }
 
 function insertAfterHeadOpen(html, snippet) {
@@ -445,6 +487,7 @@ export function injectGrokPwaHead(html, ctx = {}) {
     host,
     documentTitle,
   );
+  const present = presentShareKeys(html);
   let next = stripShareMetaTags(html);
   if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 
@@ -458,7 +501,9 @@ export function injectGrokPwaHead(html, ctx = {}) {
 
   next = insertAfterHeadOpen(
     next,
-    grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
+    markPlatformShareTags(
+      missingShareTags(grokOgHeadTags({ host, appName, site, documentTitle, cwd }), present),
+    ).join(""),
   );
 
   if (readGrokExtensionsEnabled() && !next.includes("/grok-app-builder/extensions.js")) {

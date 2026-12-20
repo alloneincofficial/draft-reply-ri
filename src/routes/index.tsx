@@ -5,12 +5,122 @@ import { Inbox } from "@/components/inbox";
 import { forwardToInbox } from "@/lib/forward";
 import { type Industry } from "@/lib/replies";
 
-export const Route = createFileRoute("/")({ component: Home });
+const HOME_TITLE = "Google & Yelp Review Replies, Rhode Island | Draft Reply RI";
+const HOME_DESCRIPTION =
+  "AI-assisted overnight review replies for Rhode Island businesses. Thoughtful Google and Yelp drafts, ready for your review in the morning. $99–149 a month.";
+const SITE_URL = "https://www.draftreplyri.com";
+
+const HOME_FAQS = [
+  [
+    "Do you post the reply for me?",
+    "No. Every draft waits for you. Copy it, change a line, and post it on Google or Yelp yourself.",
+  ],
+  [
+    "What gets read overnight?",
+    "New public reviews on the profiles you connect. Private messages stay private, and we don’t invent offers you didn’t make.",
+  ],
+  [
+    "Will a reply mention a treatment?",
+    "No. Dental and medspa drafts stay off clinical specifics, even when the reviewer brought them up.",
+  ],
+  [
+    "Is this only Rhode Island?",
+    "No. Rhode Island is the focus — the towns and the way a reply should sound. If you run a business anywhere else and you want the same morning drafts, reach out. We’ll help.",
+  ],
+];
+
+const HOME_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": SITE_URL + "/#website",
+      name: "Draft Reply RI",
+      url: SITE_URL + "/",
+      publisher: { "@id": SITE_URL + "/#business" },
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": SITE_URL + "/#business",
+      name: "Draft Reply RI",
+      url: SITE_URL + "/",
+      email: "draftreplyri@gmail.com",
+      logo: SITE_URL + "/brand/logo.png",
+      image: SITE_URL + "/og.jpg",
+      description: HOME_DESCRIPTION,
+      areaServed: { "@type": "State", name: "Rhode Island" },
+    },
+    {
+      "@type": "Service",
+      "@id": SITE_URL + "/#service",
+      name: "Overnight Google and Yelp review reply drafts",
+      serviceType: "Review reply drafting",
+      provider: { "@id": SITE_URL + "/#business" },
+      areaServed: { "@type": "State", name: "Rhode Island" },
+      description:
+        "AI-assisted overnight drafts of replies to Google and Yelp reviews, delivered each morning for the business to review, edit, and post.",
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Morning",
+          price: "99",
+          priceCurrency: "USD",
+          description: "One location. Google or Yelp. Up to 40 reviews a month.",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: "99",
+            priceCurrency: "USD",
+            unitText: "MONTH",
+          },
+        },
+        {
+          "@type": "Offer",
+          name: "Full inbox",
+          price: "149",
+          priceCurrency: "USD",
+          description:
+            "Google and Yelp. Up to 3 Rhode Island locations. Includes a written tone guide.",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: "149",
+            priceCurrency: "USD",
+            unitText: "MONTH",
+          },
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": SITE_URL + "/#faq",
+      mainEntity: HOME_FAQS.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+  ],
+};
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: HOME_TITLE },
+      { property: "og:title", content: HOME_TITLE },
+      { property: "og:description", content: HOME_DESCRIPTION },
+      { property: "og:url", content: SITE_URL + "/" },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Draft Reply RI" },
+    ],
+    links: [{ rel: "canonical", href: SITE_URL + "/" }],
+  }),
+  component: Home,
+});
 
 const NAV = [
   { href: "#how", label: "How it works" },
   { href: "#inbox", label: "Morning inbox" },
   { href: "#pricing", label: "Pricing" },
+  { href: "/guides", label: "Guides" },
 ];
 
 const TOWNS = [
@@ -137,6 +247,10 @@ function Home() {
 
   return (
     <div id="top" className="min-h-screen bg-paper text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD).replace(/</g, "\\u003c") }}
+      />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-blue focus:px-4 focus:py-2 focus:text-paper"
@@ -487,24 +601,7 @@ function Home() {
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
             <h2 className="text-2xl font-extrabold">Before you hand us the inbox</h2>
             <div className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
-              {[
-                [
-                  "Do you post the reply for me?",
-                  "No. Every draft waits for you. Copy it, change a line, and post it on Google or Yelp yourself.",
-                ],
-                [
-                  "What gets read overnight?",
-                  "New public reviews on the profiles you connect. Private messages stay private, and we don’t invent offers you didn’t make.",
-                ],
-                [
-                  "Will a reply mention a treatment?",
-                  "No. Dental and medspa drafts stay off clinical specifics, even when the reviewer brought them up.",
-                ],
-                [
-                  "Is this only Rhode Island?",
-                  "No. Rhode Island is the focus — the towns and the way a reply should sound. If you run a business anywhere else and you want the same morning drafts, reach out. We’ll help.",
-                ],
-              ].map(([q, a]) => (
+              {HOME_FAQS.map(([q, a]) => (
                 <details key={q} className="group py-4">
                   <summary className="cursor-pointer list-none text-base font-bold">
                     <span className="flex items-center justify-between gap-4">
