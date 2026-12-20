@@ -13,6 +13,11 @@ type Signup = {
   email: string;
   google: boolean;
   yelp: boolean;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  utm_content: string;
+  referrer: string;
 };
 
 type BusinessNote = {
@@ -82,6 +87,12 @@ function parseForward(input: unknown): ForwardInput {
     email,
     google,
     yelp,
+    // Campaign attribution (non-PII), forwarded so the inbox email shows the lead source.
+    utm_source: text(raw.utm_source, 300),
+    utm_medium: text(raw.utm_medium, 300),
+    utm_campaign: text(raw.utm_campaign, 300),
+    utm_content: text(raw.utm_content, 300),
+    referrer: text(raw.referrer, 300),
   };
 }
 
@@ -99,6 +110,11 @@ export const forwardToInbox = createServerFn({ method: "POST" })
             town: data.town,
             business_type: "Local business",
             platforms: [data.google ? "Google" : "", data.yelp ? "Yelp" : ""].filter(Boolean).join(", "),
+            utm_source: data.utm_source || "(none)",
+            utm_medium: data.utm_medium || "(none)",
+            utm_campaign: data.utm_campaign || "(none)",
+            utm_content: data.utm_content || "(none)",
+            referrer: data.referrer || "(direct / none)",
           }
         : {
             _subject: `Draft Reply RI business note — ${data.business}`,

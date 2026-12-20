@@ -3,6 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check, Menu, Sun, X } from "lucide-react";
 import { Inbox } from "@/components/inbox";
 import { forwardToInbox } from "@/lib/forward";
+import {
+  ATTRIBUTION_KEYS,
+  captureAttribution,
+  emptyAttribution,
+  trackEvent,
+  type Attribution,
+} from "@/lib/analytics";
 import { type Industry } from "@/lib/replies";
 
 const HOME_TITLE = "Google & Yelp Review Replies, Rhode Island | Draft Reply RI";
@@ -190,6 +197,7 @@ function Home() {
   const [formError, setFormError] = useState("");
   const [sending, setSending] = useState(false);
   const [mailNote, setMailNote] = useState("");
+  const [attribution, setAttribution] = useState<Attribution>(emptyAttribution);
   const [form, setForm] = useState<StartRequest>({
     name: "",
     business: "",
@@ -201,6 +209,7 @@ function Home() {
   });
 
   useEffect(() => {
+    setAttribution(captureAttribution());
     try {
       const raw = localStorage.getItem(START_KEY);
       if (raw) setSaved(JSON.parse(raw) as StartRequest);
@@ -232,7 +241,18 @@ function Home() {
     setSending(true);
     setFormError("");
     try {
-      await forwardToInbox({ data: { kind: "signup", ...next } });
+      // Re-read at submit time so the latest session attribution is sent.
+      const source = captureAttribution();
+      await forwardToInbox({ data: { kind: "signup", ...next, ...source } });
+      trackEvent("lead_form_submit", {
+        utm_source: source.utm_source || "(none)",
+        utm_medium: source.utm_medium || "(none)",
+        utm_campaign: source.utm_campaign || "(none)",
+        utm_content: source.utm_content || "(none)",
+        referrer: source.referrer || "(direct / none)",
+        platforms: [next.google ? "Google" : "", next.yelp ? "Yelp" : ""].filter(Boolean).join(", "),
+        form_id: "start",
+      });
       localStorage.setItem(START_KEY, JSON.stringify(next));
       setSaved(next);
       setMailNote("We’ll follow up at the email you gave us.");
@@ -521,6 +541,9 @@ function Home() {
               </div>
             ) : (
               <form onSubmit={submit} className="grid gap-3 rounded-3xl border border-ink/10 p-5 sm:p-6">
+                {ATTRIBUTION_KEYS.map((key) => (
+                  <input key={key} type="hidden" name={key} value={attribution[key]} readOnly />
+                ))}
                 <label className="text-sm font-semibold">
                   Your name
                   <input
