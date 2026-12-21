@@ -38,7 +38,7 @@ export const Route = createRootRoute({
         content:
           "AI-assisted overnight review replies for Rhode Island businesses. Thoughtful Google and Yelp drafts, ready for your review in the morning. $99–149 a month.",
       },
-      { name: "theme-color", content: "#041438" },
+      { name: "theme-color", content: "#051638" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

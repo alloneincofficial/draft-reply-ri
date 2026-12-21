@@ -17,6 +17,12 @@ import {
   type PaidPlan,
 } from "@/lib/analytics";
 import { type Industry } from "@/lib/replies";
+import {
+  getHeroCtaVariant,
+  markHeroCtaExposed,
+  W1_HERO_CTA_ID,
+  type HeroCtaVariant,
+} from "@/lib/experiment";
 
 const HOME_TITLE = "Google & Yelp Review Replies, Rhode Island | Draft Reply RI";
 const HOME_DESCRIPTION =
@@ -254,6 +260,9 @@ function Home() {
   const [sending, setSending] = useState(false);
   const [mailNote, setMailNote] = useState("");
   const [attribution, setAttribution] = useState<Attribution>(emptyAttribution);
+  const [heroVariant, setHeroVariant] = useState<HeroCtaVariant>("control");
+  const [selectedPlan, setSelectedPlan] = useState<string>("Growth ($149/mo)");
+  const [formStarted, setFormStarted] = useState(false);
   const [form, setForm] = useState<StartRequest>({
     name: "",
     business: "",
@@ -265,27 +274,67 @@ function Home() {
   });
 
   useEffect(() => {
-    setAttribution(captureAttribution());
+    const captured = captureAttribution();
+    setAttribution(captured);
+    const assigned = getHeroCtaVariant();
+    setHeroVariant(assigned);
+    if (markHeroCtaExposed()) {
+      trackEvent("experiment_exposure", {
+        experiment_id: W1_HERO_CTA_ID,
+        variant: assigned,
+        utm_source: captured.utm_source || "(none)",
+        utm_medium: captured.utm_medium || "(none)",
+        utm_campaign: captured.utm_campaign || "(none)",
+      });
+    }
     try {
       const raw = localStorage.getItem(START_KEY);
       if (raw) setSaved(JSON.parse(raw) as StartRequest);
     } catch {
       setSaved(null);
     }
+    // Strip utm_* query params only AFTER sessionStorage capture & initial gtag page_view.
+    const cleanTimer = window.setTimeout(() => {
+      try {
+        const current = new URL(window.location.href);
+        let changed = false;
+        for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+          if (current.searchParams.has(key)) {
+            current.searchParams.delete(key);
+            changed = true;
+          }
+        }
+        if (changed) {
+          window.history.replaceState({}, "", current.pathname + current.search + current.hash);
+        }
+      } catch {
+        // Ignore history API restrictions.
+      }
+    }, 800);
+    return () => window.clearTimeout(cleanTimer);
   }, []);
+
+  function markFormStart() {
+    if (formStarted) return;
+    setFormStarted(true);
+    trackEvent("form_start", { form_id: "start", experiment_id: W1_HERO_CTA_ID, variant: heroVariant });
+  }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (form.name.trim().length < 2 || form.business.trim().length < 2) {
       setFormError("Add your name and the business name.");
+      trackEvent("form_submit_error", { form_id: "start", reason: "missing_name_or_business" });
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       setFormError("Use a real email so the morning drafts have somewhere to go.");
+      trackEvent("form_submit_error", { form_id: "start", reason: "invalid_email" });
       return;
     }
     if (!form.google && !form.yelp) {
       setFormError("Pick Google, Yelp, or both.");
+      trackEvent("form_submit_error", { form_id: "start", reason: "missing_platform" });
       return;
     }
     const next = {
@@ -299,7 +348,7 @@ function Home() {
     try {
       // Re-read at submit time so the latest session attribution is sent.
       const source = captureAttribution();
-      await forwardToInbox({ data: { kind: "signup", ...next, ...source } });
+      await forwardToInbox({ data: { kind: "signup", ...next, plan: selectedPlan, experiment_variant: heroVariant, ...source } });
       trackEvent("lead_form_submit", {
         utm_source: source.utm_source || "(none)",
         utm_medium: source.utm_medium || "(none)",
@@ -308,6 +357,9 @@ function Home() {
         referrer: source.referrer || "(direct / none)",
         platforms: [next.google ? "Google" : "", next.yelp ? "Yelp" : ""].filter(Boolean).join(", "),
         form_id: "start",
+        plan: selectedPlan,
+        experiment_id: W1_HERO_CTA_ID,
+        variant: heroVariant,
       });
       localStorage.setItem(START_KEY, JSON.stringify(next));
       setSaved(next);
@@ -391,26 +443,77 @@ function Home() {
               Ready-to-post review replies every morning.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-              We read your new reviews overnight and deliver thoughtful, on-brand
-              replies — ready for your review in the morning.
+              We read your new Google and Yelp reviews overnight and email a clean 1-pager of
+              ready-to-post replies by 6:00 AM every weekday — with full client control.
             </p>
             <p className="mt-6 flex flex-wrap items-end gap-2">
               <span className="text-4xl font-extrabold tracking-tight tabular-nums">$99–149</span>
               <span className="pb-1 font-semibold text-muted">/month</span>
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="#inbox"
-                className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-bold text-paper transition-transform duration-150 active:scale-[0.96]"
-              >
-                Open a sample inbox
-              </a>
-              <a
-                href="#pricing"
-                className="inline-flex min-h-11 items-center rounded-full border border-ink/15 px-5 text-sm font-bold transition-transform duration-150 active:scale-[0.96]"
-              >
-                Compare the two plans
-              </a>
+              {heroVariant === "variant" ? (
+                <>
+                  <a
+                    href="#start"
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        cta_id: "hero_primary",
+                        location: "hero",
+                        experiment_id: W1_HERO_CTA_ID,
+                        variant: heroVariant,
+                      })
+                    }
+                    className="inline-flex min-h-11 items-center rounded-full bg-blue px-5 text-sm font-bold text-paper transition-transform duration-150 active:scale-[0.96]"
+                  >
+                    Get my morning drafts
+                  </a>
+                  <a
+                    href="#inbox"
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        cta_id: "hero_secondary",
+                        location: "hero",
+                        experiment_id: W1_HERO_CTA_ID,
+                        variant: heroVariant,
+                      })
+                    }
+                    className="inline-flex min-h-11 items-center rounded-full border border-ink/15 px-5 text-sm font-bold transition-transform duration-150 active:scale-[0.96]"
+                  >
+                    See sample replies
+                  </a>
+                </>
+              ) : (
+                <>
+                  <a
+                    href="#inbox"
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        cta_id: "hero_primary",
+                        location: "hero",
+                        experiment_id: W1_HERO_CTA_ID,
+                        variant: heroVariant,
+                      })
+                    }
+                    className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-bold text-paper transition-transform duration-150 active:scale-[0.96]"
+                  >
+                    Open a sample inbox
+                  </a>
+                  <a
+                    href="#pricing"
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        cta_id: "hero_secondary",
+                        location: "hero",
+                        experiment_id: W1_HERO_CTA_ID,
+                        variant: heroVariant,
+                      })
+                    }
+                    className="inline-flex min-h-11 items-center rounded-full border border-ink/15 px-5 text-sm font-bold transition-transform duration-150 active:scale-[0.96]"
+                  >
+                    Compare the two plans
+                  </a>
+                </>
+              )}
             </div>
           </div>
 
@@ -540,7 +643,7 @@ function Home() {
                     (plan.featured ? "bg-paper text-ink" : "border border-paper/15 bg-ink")
                   }
                 >
-                  <p className="text-sm font-bold text-blue">{plan.featured ? "Most popular" : "Start here"}</p>
+                  <p className="text-sm font-bold text-blue">{plan.featured ? "Best for Google + Yelp" : "Start here"}</p>
                   <h3 className="mt-2 text-2xl font-extrabold">{plan.name}</h3>
                   <p className="mt-3 flex items-end gap-1">
                     <span className="text-4xl font-extrabold tabular-nums">{plan.price}</span>
@@ -584,6 +687,10 @@ function Home() {
             <p className="mt-6 text-sm font-semibold text-paper/80">
               <a
                 href="#start"
+                onClick={() => {
+                  setSelectedPlan("Growth ($149/mo)");
+                  trackEvent("cta_click", { cta_id: "pricing_question_link", location: "pricing" });
+                }}
                 className="underline decoration-blue decoration-2 underline-offset-4 hover:text-paper"
               >
                 Have a question first? Request a sample or talk to us →
@@ -634,7 +741,7 @@ function Home() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={submit} className="grid gap-3 rounded-3xl border border-ink/10 p-5 sm:p-6">
+              <form onSubmit={submit} onFocus={markFormStart} className="grid gap-3 rounded-3xl border border-ink/10 p-5 sm:p-6">
                 {ATTRIBUTION_KEYS.map((key) => (
                   <input key={key} type="hidden" name={key} value={attribution[key]} readOnly />
                 ))}

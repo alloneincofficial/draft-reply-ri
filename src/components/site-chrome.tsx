@@ -182,5 +182,11 @@ export const BUSINESS_ENTITY_JSON_LD = {
       },
     ],
   },
-  sameAs: ["https://www.alignable.com/providence-ri/draft-reply-ri"],
+  sameAs: [
+    "https://www.alignable.com/providence-ri/draft-reply-ri",
+    "https://x.com/draftreplyri",
+    "https://www.youtube.com/@draftreplyri",
+    "https://www.tiktok.com/@draftreplyri",
+    "https://www.instagram.com/draftreplyri/",
+  ],
 };

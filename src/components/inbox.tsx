@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Copy, RotateCcw, Star } from "lucide-react";
 import { forwardToInbox } from "@/lib/forward";
+import { trackEvent } from "@/lib/analytics";
 import {
   composeDraft,
   SEED,
@@ -66,6 +67,7 @@ export function Inbox() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
+      trackEvent("sample_interaction", { action: "copy_reply", tone, source: active.source });
     } catch {
       setCopied(false);
     }
@@ -73,6 +75,7 @@ export function Inbox() {
 
   function markPosted() {
     setPosted((current) => ({ ...current, [active.id]: true }));
+    trackEvent("sample_interaction", { action: "mark_posted", tone, source: active.source });
     const next = reviews.find((review) => review.id !== active.id && !posted[review.id]);
     if (next) setActiveId(next.id);
   }
@@ -116,7 +119,8 @@ export function Inbox() {
       setOverrides((current) => ({ ...current, [review.id]: draft }));
       setComposerOpen(false);
       setOwn((current) => ({ ...current, text: "", author: "" }));
-      setForwardNote("Saved here. We’ll use it when we write your drafts.");
+      trackEvent("own_review_submitted", { source: review.source, stars: review.stars, tone });
+      setForwardNote("Saved here. We’ll use it when we write your morning 1-pager.");
     } catch (error) {
       setDraftError(
         error instanceof Error ? error.message : "Could not send that just now. Try again in a minute.",
@@ -234,7 +238,10 @@ export function Inbox() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setTone(item.id)}
+                onClick={() => {
+                  setTone(item.id);
+                  trackEvent("sample_interaction", { action: "tone_switch", tone: item.id });
+                }}
                 aria-pressed={tone === item.id}
                 className={
                   "min-h-11 rounded-full px-4 text-sm font-semibold transition-colors duration-150 active:scale-[0.96] " +
@@ -330,7 +337,18 @@ export function Inbox() {
         >
           {composerOpen ? "Close" : "Draft a reply to your own review"}
         </button>
-        {forwardNote ? <p className="mt-2 text-sm font-semibold text-ink">{forwardNote}</p> : null}
+        {forwardNote ? (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-paper px-4 py-3">
+            <p className="text-sm font-semibold text-ink">{forwardNote}</p>
+            <a
+              href="#start"
+              onClick={() => trackEvent("cta_click", { cta_id: "own_review_followup", location: "inbox" })}
+              className="inline-flex min-h-10 items-center rounded-full bg-blue px-4 text-sm font-bold text-paper transition-transform duration-150 active:scale-[0.96]"
+            >
+              Request my morning drafts
+            </a>
+          </div>
+        ) : null}
         {composerOpen ? (
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <label className="text-sm font-semibold">
