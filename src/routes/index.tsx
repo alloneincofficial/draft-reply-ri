@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Menu, Sun, X } from "lucide-react";
 import { Inbox } from "@/components/inbox";
-import { BUSINESS_ENTITY_JSON_LD } from "@/components/site-chrome";
+import { BUSINESS_ENTITY_JSON_LD, SocialLinks } from "@/components/site-chrome";
 import { forwardToInbox } from "@/lib/forward";
 import {
   ATTRIBUTION_KEYS,
@@ -855,6 +855,7 @@ function Home() {
               AI-assisted overnight review replies for Rhode Island businesses.
               Ready-to-post drafts every morning.
             </p>
+            <SocialLinks />
           </div>
           <div className="flex flex-col gap-2 text-sm font-semibold">
             {NAV.map((item) => (
