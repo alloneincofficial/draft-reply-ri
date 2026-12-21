@@ -11,8 +11,10 @@ type Signup = {
   town: string;
   industry: Industry;
   email: string;
+  plan: string;
   google: boolean;
   yelp: boolean;
+  experiment_variant: string;
   utm_source: string;
   utm_medium: string;
   utm_campaign: string;
@@ -85,8 +87,10 @@ function parseForward(input: unknown): ForwardInput {
     town: text(raw.town, 80) || "Rhode Island",
     industry: industryOf(raw.industry),
     email,
+    plan: text(raw.plan, 80) || "Growth ($149/mo)",
     google,
     yelp,
+    experiment_variant: text(raw.experiment_variant, 40) || "control",
     // Campaign attribution (non-PII), forwarded so the inbox email shows the lead source.
     utm_source: text(raw.utm_source, 300),
     utm_medium: text(raw.utm_medium, 300),
@@ -109,7 +113,9 @@ export const forwardToInbox = createServerFn({ method: "POST" })
             business: data.business,
             town: data.town,
             business_type: "Local business",
+            plan: data.plan,
             platforms: [data.google ? "Google" : "", data.yelp ? "Yelp" : ""].filter(Boolean).join(", "),
+            experiment_variant: data.experiment_variant,
             utm_source: data.utm_source || "(none)",
             utm_medium: data.utm_medium || "(none)",
             utm_campaign: data.utm_campaign || "(none)",
